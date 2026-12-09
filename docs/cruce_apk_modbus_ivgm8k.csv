@@ -1,0 +1,49 @@
+apk_param,apk_group,apk_pos,apk_scale,modbus_keys,addresses,modbus_precision,unit,confianza,nota
+pvVolt,PV,"0,0",10^-1,pv1_voltage,4376(0x1118),1,V,alta,
+pv2Volt,PV,"0,1",10^-1,pv2_voltage,4377(0x1119),1,V,alta,
+pvInCurr,PV,"1,0",10^-1,pv1_current,4380(0x111C),1,A,alta,
+pv2InCurr,PV,"1,1",10^-1,pv2_current,4381(0x111D),1,A,alta,
+pvPower,PV,"2,0",10^-3,pv1_power,4392(0x1128),0,W,alta,
+pv2Power,PV,"2,1",10^-3,pv2_power,4393(0x1129),0,W,alta,
+pvTotalPower,PV,"2,0:2,1:2,2",10^-3,pv1_power+pv2_power,4392(0x1128)+4393(0x1129),0/0,W,alta,suma
+emsVoltage,Batt,"0,0",10^-3,bat1_voltage,4396(0x112C),1,V,alta,
+emsCurrent,Batt,"1,0",10^-1,bat1_current,4400(0x1130),1,A,alta,signo por verificar
+emsPower,Batt,"2,0",10^-3,bat1_power,4401(0x1131),0,W,alta,signo por verificar
+emsSoc,Batsoc,"0,0",10^-2,bat1_soc,4408(0x1138),1,%,media,APK x0.01 vs doc x0.1: verificar
+acRInVolt,ACin,"0,0",10^-1,grid_a_voltage,4432(0x1150),1,V,media,
+acSInVolt,ACin,"0,1",10^-1,grid_b_voltage,4433(0x1151),1,V,media,
+acRInCurr,ACin,"1,0",10^-1,grid_a_current,4444(0x115C),1,A,media,
+acSInCurr,ACin,"1,1",10^-1,grid_b_current,4445(0x115D),1,A,media,
+acRInFreq,ACin,"2,0",10^-2,grid_frequency,4461(0x116D),2,Hz,media,una sola frecuencia en Modbus
+acRInPower,ACin,"4,0",10^-3,grid_a_phase_power,4467(0x1173),0,W,media,
+acSInPower,ACin,"4,1",10^-3,grid_b_phase_power,4468(0x1174),0,W,media,
+acTtlInpower,ACin,"4,0:4,1",10^-3,total_grid_power,4500(0x1194),0,W,media,
+acROutVolt,ACout,"0,0",10^-1,load_a_voltage,4438(0x1156),1,V,media,podria ser inverter_a_voltage
+acSOutVolt,ACout,"0,1",10^-1,load_b_voltage,4439(0x1157),1,V,media,podria ser inverter_b_voltage
+acROutCurr,ACout,"1,0",10^-1,load_a_current,4450(0x1162),1,A,media,
+acSOutCurr,ACout,"1,1",10^-1,load_b_current,4451(0x1163),1,A,media,
+acROutPower,ACout,"4,0",10^-3,load_aphase_power,4473(0x1179),0,W,media,
+acSOutPower,ACout,"4,1",10^-3,load_bphase_power,4474(0x117A),0,W,media,
+acTotalOutActPower,ACout,"4,0:4,1",10^-3,total_load_power,4499(0x1193),0,W,media,
+meterPower,Home,"1,0:1,1",10^-3,phase_a_home_load_power+phase_b_home_load_power,4384(0x1120)+4385(0x1121),0/0,W,media,suma A+B (carga domestica)
+ctPower,GrCTPP,"0,0:0,1",10^-3,phase_a_ct_active_power+phase_b_ct_active_power,4482(0x1182)+4483(0x1183),0/0,W,media,suma A+B (CT de red)
+tempMax,Temp,"0,0:0,1",10^0,inverter_temperature+boost_temperature,4421(0x1145)+4420(0x1144),1/1,°C,baja,max de ambos
+ePvToday,Energy,"0,1:1,1:2,1:3,1",10^-1,pv1_day_gen_energy+pv2_day_gen_energy,4529(0x11B1)+4534(0x11B6),1/1,kWh,alta,"suma, 32 bit"
+ePvMonth,Energy,"0,2:1,2:2,2:3,2",10^-1,pv1_month_gen_energy+pv2_month_gen_energy,4530(0x11B2)+4535(0x11B7),1/1,kWh,alta,suma
+ePvYear,Energy,"0,3:1,3:2,3:3,3",10^-1,pv1_year_gen_energy+pv2_year_gen_energy,4532(0x11B4)+4537(0x11B9),1/1,kWh,alta,suma
+epvTotal,Energy,"0,0:1,0:2,0:3,0",10^-1,pv_total_gen_energy,4549(0x11C5),1,kWh,alta,
+pv1Today,Energy,"0,1",10^-1,pv1_day_gen_energy,4529(0x11B1),1,kWh,alta,
+pv2Today,Energy,"1,1",10^-1,pv2_day_gen_energy,4534(0x11B6),1,kWh,alta,
+pv1Total,Energy,"0,0",10^-1,pv1_total_gen_energy,4501(0x1195),1,kWh,alta,
+pv2Total,Energy,"1,0",10^-1,pv2_total_gen_energy,4503(0x1197),1,kWh,alta,
+eBatCharToday,Energy,"7,1:9,1",10^-1,battery_1_day_charge,4551(0x11C7),1,kWh,alta,
+eBatDisCharToday,Energy,"8,1:10,1",10^-1,battery_1_day_dis_charge,4556(0x11CC),1,kWh,alta,
+ebatCharTotal,Energy,"7,0:9,0",10^-1,battery_1_total_charge,4509(0x119D),1,kWh,alta,
+ebatDischarTotal,Energy,"8,0:10,0",10^-1,battery_1_total_dis_charge,4511(0x119F),1,kWh,alta,
+eGridFeedToday,Energy,"6,1",10^-1,grid_day_gen_energy,4576(0x11E0),1,kWh,media,energia entregada a red
+eGridFeedTotal,Energy,"6,0",10^-1,grid_total_gen_energy,4519(0x11A7),1,kWh,media,
+eLoadToday,Energy,"4,1",10^-1,load_day_cost_energy,4581(0x11E5),1,kWh,media,
+eLoadTotal,Energy,"4,0",10^-1,load_total_cost_energy,4521(0x11A9),1,kWh,media,
+lLoadToday,Energy,"13,1",10^-1,homeload_day_cost_energy,4596(0x11F4),1,kWh,baja,
+lLoadTotal,Energy,"13,0",10^-1,home_load_total_cost_energy,4527(0x11AF),1,kWh,baja,
+modelStatus,StatLst,"1,1",10^0,work_mode_status,4352(0x1100),0,,baja,estado/modo de trabajo

@@ -1,0 +1,12 @@
+{
+  "domain": "felicity_ivgm8k",
+  "name": "Felicity IVGM 8K (Modbus RTU)",
+  "codeowners": ["@yunierpp"],
+  "config_flow": true,
+  "documentation": "https://github.com/yunierpp/felicity_ivgm8k",
+  "issue_tracker": "https://github.com/yunierpp/felicity_ivgm8k/issues",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": ["pymodbus>=3.10.0"],
+  "version": "0.1.0"
+}
