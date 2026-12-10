@@ -84,6 +84,8 @@ async def test_sensors_values_and_defaults(hass: HomeAssistant):
     assert _state(hass, entry, "pv1_voltage").state == "350.0"
     assert _state(hass, entry, "pv1_power").state == "1750"
     assert _state(hass, entry, "total_pv_power").state == "2350"
+    assert _state(hass, entry, "total_pv_day_energy").state == "19.1"
+    assert _state(hass, entry, "boost_temperature").state == "56"
     assert _state(hass, entry, "bat1_soc").state == "85.5"
     assert _state(hass, entry, "bat1_current").state == "-10.0"
     assert _state(hass, entry, "grid_a_voltage").state == "230.1"

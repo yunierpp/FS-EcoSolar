@@ -17,6 +17,10 @@ y no incluye control ni gestion de energia.
 
 ## Instalacion
 
+**Con HACS (recomendado):** HACS > *Repositorios personalizados* > URL de este repositorio, categoria *Integracion*. Guia de publicacion en la lista por defecto: `docs/PUBLICAR_EN_HACS.md`.
+
+**Manual:**
+
 1. Copia `custom_components/felicity_ivgm8k` a la carpeta `config/custom_components/` de Home Assistant
    (o anade este repositorio a HACS como repositorio personalizado) y reinicia.
 2. *Ajustes > Dispositivos y servicios > Anadir integracion > Felicity IVGM 8K*.

@@ -1,0 +1,11 @@
+The register map in custom_components/felicity_ivgm8k/registers.py is derived
+from the Felicity "Inverter Communication Protocol - Series RS485" document
+(v01, 2025-03-13) as transcribed in https://github.com/partach/ha_felicity,
+which is distributed under the MIT License:
+
+    MIT License
+    Copyright (c) 2025 partach
+
+Names, units and scales were cross-checked against configuration data shipped
+in the Felicity Solar Android app. This project is not affiliated with
+Felicity Solar.

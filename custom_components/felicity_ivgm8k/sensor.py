@@ -72,6 +72,10 @@ DESCRIPTIONS = [_describe(r) for r in REGISTERS] + [
         key="total_pv_power", name="Total PV Power",
         native_unit_of_measurement=UnitOfPower.WATT,
         device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT),
+    SensorEntityDescription(
+        key="total_pv_day_energy", name="Total PV Day Gen Energy",
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        device_class=SensorDeviceClass.ENERGY, state_class=SensorStateClass.TOTAL_INCREASING),
 ]
 
 

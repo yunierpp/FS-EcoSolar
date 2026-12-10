@@ -310,6 +310,10 @@ class IvgmReader:
         # Agregado: PV total
         p1, p2 = res.values.get("pv1_power"), res.values.get("pv2_power")
         res.values["total_pv_power"] = None if p1 is None or p2 is None else p1 + p2
+        # Agregado: energia FV de hoy (PV1 + PV2)
+        e1, e2 = res.values.get("pv1_day_gen_energy"), res.values.get("pv2_day_gen_energy")
+        res.values["total_pv_day_energy"] = (
+            None if e1 is None or e2 is None else round(e1 + e2, 2))
         return res
 
 

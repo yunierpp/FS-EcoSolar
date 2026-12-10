@@ -75,6 +75,9 @@ def base_mem(scale=1):
     put(mem, "grid_frequency", 5001)   # 50,01 Hz
     put(mem, "pv1_total_gen_energy", 123456)   # 32 bit -> 12345,6 kWh
     put(mem, "pv1_day_gen_energy", 123)        # 12,3 kWh
+    put(mem, "pv2_day_gen_energy", 68)         # 6,8 kWh
+    put(mem, "boost_temperature", 56)          # 56 grados (sin escala)
+    put(mem, "inverter_temperature", 0xFFFB)   # -5 grados (con signo)
     return mem
 
 
@@ -123,6 +126,8 @@ def test_auto_scale_detected_and_values_in_watts(scale):
         assert v["bat1_power"] == -520 // scale * scale and v["bat1_voltage"] == 52.0
         assert v["bat1_soc"] == 85.5 and v["grid_frequency"] == 50.01
         assert v["pv1_total_gen_energy"] == 12345.6 and v["pv1_day_gen_energy"] == 12.3
+        assert v["total_pv_day_energy"] == 19.1
+        assert v["boost_temperature"] == 56 and v["inverter_temperature"] == -5
     run(go())
 
 
