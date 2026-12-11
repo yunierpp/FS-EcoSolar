@@ -2,15 +2,15 @@
   "domain": "felicity_ivgm8k",
   "name": "Felicity IVGM 8K (Modbus RTU)",
   "codeowners": [
-    "@OWNER"
+    "@YunierPP"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/OWNER/FS-EcoSolar",
+  "documentation": "https://github.com/yunierpp/FS-EcoSolar",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/OWNER/FS-EcoSolar/issues",
+  "issue_tracker": "https://github.com/yunierpp/FS-EcoSolar/issues",
   "requirements": [
     "pymodbus>=3.10.0"
   ],
-  "version": "0.1.0"
+  "version": "0.10.4"
 }

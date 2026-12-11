@@ -66,6 +66,37 @@ async def test_config_flow_serial_ok(hass: HomeAssistant):
     assert res["data"]["connection"] == "serial" and res["data"]["slave"] == 1
 
 
+async def test_config_flow_interval_is_selectable(hass: HomeAssistant):
+    res = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    res = await hass.config_entries.flow.async_configure(res["flow_id"], {"next_step_id": "serial"})
+    with patch("custom_components.felicity_ivgm8k.config_flow.make_client",
+               return_value=HaFakeClient(base_mem(10))), \
+         patch("custom_components.felicity_ivgm8k.async_setup_entry", return_value=True):
+        res = await hass.config_entries.flow.async_configure(
+            res["flow_id"], {"serial_port": "/dev/ttyUSB0", "baudrate": 9600, "slave": 1,
+                             "scan_interval": 2})
+    assert res["type"] is FlowResultType.CREATE_ENTRY
+    assert res["options"]["scan_interval"] == 2
+    assert "scan_interval" not in res["data"]
+
+
+async def test_options_interval_range_and_update(hass: HomeAssistant):
+    client = HaFakeClient(base_mem(10))
+    with patch("custom_components.felicity_ivgm8k.coordinator.make_client", return_value=client):
+        entry = await _setup(hass, client)
+        assert entry.runtime_data.update_interval.total_seconds() == 10
+        res = await hass.config_entries.options.async_init(entry.entry_id)
+        for bad in (0, 21):
+            with pytest.raises(Exception):
+                await hass.config_entries.options.async_configure(
+                    res["flow_id"], {"scan_interval": bad, "power_scale": "auto"})
+        await hass.config_entries.options.async_configure(
+            res["flow_id"], {"scan_interval": 1, "power_scale": "auto"})
+        await hass.async_block_till_done()
+        assert entry.options["scan_interval"] == 1
+        assert entry.runtime_data.update_interval.total_seconds() == 1
+
+
 async def test_config_flow_cannot_connect(hass: HomeAssistant):
     res = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     res = await hass.config_entries.flow.async_configure(res["flow_id"], {"next_step_id": "serial"})

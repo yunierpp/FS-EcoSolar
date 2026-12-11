@@ -51,3 +51,16 @@ por defecto con esas dudas abiertas genera issues. Lo razonable es: usar primero
 
 Es otro camino, mucho mas exigente (biblioteca de comunicacion independiente publicada en PyPI, tests con cobertura casi total,
 revision de calidad del equipo de HA). No es el objetivo ahora.
+
+## Como publicar una version nueva (lo que HACS muestra como "version")
+
+HACS muestra el nombre de la ultima *release* de GitHub. Sin releases muestra el hash del commit
+(por ejemplo `c7a4fba`).
+
+1. Sube el cambio y cambia `version` en `custom_components/felicity_ivgm8k/manifest.json` (p. ej. `0.11.0`).
+2. Crea la etiqueta con el mismo numero y subela:
+   `git tag v0.11.0 && git push origin v0.11.0`
+   (el flujo `.github/workflows/release.yml` crea la release y comprueba que coincida con el manifest).
+   Tambien puedes crearla a mano en GitHub: *Releases -> Draft a new release*.
+3. En Home Assistant, HACS pasa a mostrar `v0.11.0` como disponible; tras actualizar y reiniciar
+   aparece como instalada.

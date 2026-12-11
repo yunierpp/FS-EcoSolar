@@ -26,6 +26,12 @@ y no incluye control ni gestion de energia.
 2. *Ajustes > Dispositivos y servicios > Anadir integracion > Felicity IVGM 8K*.
 3. Elige adaptador serie o pasarela TCP. La integracion prueba la lectura antes de crear la entrada.
 
+## Intervalo de lectura
+
+Se elige al configurar la conexion (de 1 a 20 segundos, 10 por defecto) y se puede cambiar despues en
+*Configurar* de la integracion. Con 1 s la lectura completa puede tardar mas que el intervalo a 9600
+baudios: en ese caso Home Assistant simplemente lanza la siguiente lectura al terminar la anterior.
+
 ## Entidades
 
 - **Activadas por defecto (45 de registros + Total PV Power):** PV1/PV2 (tension, corriente, potencia), bateria (tension, corriente, potencia, SOC),

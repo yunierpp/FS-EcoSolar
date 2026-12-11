@@ -14,7 +14,11 @@
         "data": {
           "serial_port": "Serial port",
           "baudrate": "Baud rate",
-          "slave": "Slave ID"
+          "slave": "Slave ID",
+          "scan_interval": "Polling interval (s)"
+        },
+        "data_description": {
+          "scan_interval": "How often the inverter is polled, in seconds (1 to 20)."
         }
       },
       "tcp": {
@@ -23,7 +27,11 @@
           "host": "Host",
           "port": "Port",
           "tcp_framer": "Framing",
-          "slave": "Slave ID"
+          "slave": "Slave ID",
+          "scan_interval": "Polling interval (s)"
+        },
+        "data_description": {
+          "scan_interval": "How often the inverter is polled, in seconds (1 to 20)."
         }
       }
     },
@@ -44,6 +52,7 @@
           "power_scale": "Power scale (W per count)"
         },
         "data_description": {
+          "scan_interval": "How often the inverter is polled, in seconds (1 to 20).",
           "power_scale": "auto detects the scale by comparing power with voltage x current. Set 1 or 10 if detection is inconclusive."
         }
       }

@@ -8,11 +8,13 @@
       },
       "serial": {
         "title": "Conexion serie (Modbus RTU)",
-        "data": {"serial_port": "Puerto serie", "baudrate": "Baudios", "slave": "ID de esclavo"}
+        "data": {"serial_port": "Puerto serie", "baudrate": "Baudios", "slave": "ID de esclavo", "scan_interval": "Intervalo de lectura (s)"},
+        "data_description": {"scan_interval": "Cada cuantos segundos se piden los datos al inversor (1 a 20)."}
       },
       "tcp": {
         "title": "Pasarela RS485 a TCP",
-        "data": {"host": "Direccion", "port": "Puerto", "tcp_framer": "Tipo de trama", "slave": "ID de esclavo"}
+        "data": {"host": "Direccion", "port": "Puerto", "tcp_framer": "Tipo de trama", "slave": "ID de esclavo", "scan_interval": "Intervalo de lectura (s)"},
+        "data_description": {"scan_interval": "Cada cuantos segundos se piden los datos al inversor (1 a 20)."}
       }
     },
     "error": {"cannot_connect": "No hay respuesta del inversor. Revisa puerto, baudios (9600), ID de esclavo y el cableado A/B.", "unknown": "Error inesperado."},
@@ -23,7 +25,7 @@
       "init": {
         "title": "Opciones",
         "data": {"scan_interval": "Intervalo de lectura (s)", "power_scale": "Escala de potencia (W por cuenta)"},
-        "data_description": {"power_scale": "auto detecta la escala comparando potencia con tension x corriente. Fijala a 1 o 10 si la deteccion no es concluyente."}
+        "data_description": {"scan_interval": "Cada cuantos segundos se piden los datos al inversor (1 a 20).", "power_scale": "auto detecta la escala comparando potencia con tension x corriente. Fijala a 1 o 10 si la deteccion no es concluyente."}
       }
     }
   }
